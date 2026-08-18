@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BPJS-GO SDK Testing Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0b0f19;
+      --bg-card: #111827;
+      --bg-card-header: #1f2937;
+      --bg-input: #1e293b;
+      --border-color: #334155;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Fira Code', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 24px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .title-group h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .title-group p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .header-links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      margin-left: 16px;
+    }
+
+    .header-links a:hover {
+      text-decoration: underline;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .card-header {
+      background-color: var(--bg-card-header);
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-header h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      color: #fff;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip-btn {
+      background-color: #1e293b;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .chip-btn:hover {
+      background-color: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      background-color: #0f172a;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px 10px;
+      text-align: center;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      color: #38bdf8;
+      border-bottom-color: #38bdf8;
+      background-color: rgba(56, 189, 248, 0.05);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .action-selector {
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Response View */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      background-color: #0f172a;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-success {
+      background-color: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-danger {
+      background-color: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .badge-info {
+      background-color: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .badge-muted {
+      background-color: #1e293b;
+      color: var(--text-muted);
+    }
+
+    .json-container {
+      background-color: #050811;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 16px;
+      overflow-x: auto;
+      max-height: 540px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: #e2e8f0;
+      position: relative;
+    }
+
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: #1e293b;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      color: #fff;
+      background-color: var(--primary);
+    }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .alert-danger {
+      background-color: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+    }
+
+    .alert-info {
+      background-color: rgba(2, 132, 199, 0.15);
+      border: 1px solid rgba(2, 132, 199, 0.3);
+      color: #7dd3fc;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .spinner {
+      border: 2px solid rgba(255,255,255,0.2);
+      border-top: 2px solid #fff;
+      border-radius: 50%;
+      width: 14px;
+      height: 14px;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-badge">BPJS-GO</div>
+        <div class="title-group">
+          <h1>Testing Playground & API Inspector</h1>
+          <p>Uji Coba Kredensial BPJS Staging / Development & Produksi secara Real-Time</p>
+        </div>
+      </div>
+      <div class="header-links">
+        <button class="chip-btn" id="btn-save-creds" onclick="saveCredentials()">💾 Simpan Kredensial</button>
+        <button class="chip-btn" onclick="clearCredentials()">🗑️ Reset</button>
+      </div>
+    </header>
+
+    <div class="grid-layout">
+      <!-- Sisi Kiri: Form Kredensial & Pilihan Endpoint -->
+      <div>
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="card-header">
+            <h2>🔑 Kredensial BPJS (TrustMark)</h2>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label>Consumer ID</label>
+              <input type="text" id="cons_id" class="form-control" placeholder="Contoh: 12345" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label>Secret Key</label>
+              <input type="password" id="secret_key" class="form-control" placeholder="Secret Key BPJS" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label>User Key (Sesuai Modul)</label>
+              <input type="password" id="user_key" class="form-control" placeholder="User Key BPJS" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label>Base URL Endpoint</label>
+              <input type="text" id="base_url" class="form-control" value="https://apijkn-dev.bpjs-kesehatan.go.id/vclaim-rest-dev">
+              <div class="preset-chips">
+                <span style="font-size: 11px; color: var(--text-muted); align-self: center;">Preset:</span>
+                <button type="button" class="chip-btn" onclick="setPreset('vclaim_dev')">VClaim Dev</button>
+                <button type="button" class="chip-btn" onclick="setPreset('antrean_dev')">Antrean Dev</button>
+                <button type="button" class="chip-btn" onclick="setPreset('aplicares_dev')">Aplicares Dev</button>
+                <button type="button" class="chip-btn" onclick="setPreset('pcare_dev')">PCare Dev</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Selector Layanan BPJS -->
+        <div class="card">
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('vclaim')">VClaim</button>
+            <button class="tab-btn" onclick="switchTab('antrean')">Antrean RS</button>
+            <button class="tab-btn" onclick="switchTab('aplicares')">Aplicares</button>
+            <button class="tab-btn" onclick="switchTab('pcare')">PCare</button>
+          </div>
+
+          <div class="card-body">
+            <!-- TAB VCLAIM -->
+            <div id="tab-vclaim" class="tab-content active">
+              <div class="form-group action-selector">
+                <label>Aksi / Endpoint VClaim</label>
+                <select id="vclaim_action" class="form-control" onchange="updateVClaimForm()">
+                  <option value="peserta_nik">🔍 Cek Peserta by NIK</option>
+                  <option value="peserta_nokartu">🔍 Cek Peserta by No Kartu</option>
+                  <option value="referensi_diagnosa">📚 Referensi Diagnosa ICD-10</option>
+                  <option value="referensi_poli">📚 Referensi Poli</option>
+                  <option value="referensi_faskes">📚 Referensi Faskes</option>
+                  <option value="referensi_dokter">📚 Referensi Dokter DPJP</option>
+                  <option value="referensi_propinsi">📚 Referensi Propinsi</option>
+                  <option value="sep_detail">📄 Detail Data SEP</option>
+                  <option value="rujukan_norujukan">📄 Detail Rujukan by No Rujukan</option>
+                  <option value="rujukan_nokartu">📄 List Rujukan by No Kartu</option>
+                  <option value="monitoring_kunjungan">📊 Monitoring Data Kunjungan</option>
+                  <option value="monitoring_klaim">📊 Monitoring Data Klaim</option>
+                </select>
+              </div>
+
+              <div id="vclaim_dynamic_fields">
+                <!-- Field dinamis akan terisi via JS -->
+              </div>
+            </div>
+
+            <!-- TAB ANTREAN RS -->
+            <div id="tab-antrean" class="tab-content">
+              <div class="form-group action-selector">
+                <label>Aksi / Endpoint Antrean</label>
+                <select id="antrean_action" class="form-control" onchange="updateAntreanForm()">
+                  <option value="status_antrean">⏱️ Cek Status Antrean Poli</option>
+                  <option value="jadwal_operasi">📅 Jadwal Operasi RS</option>
+                </select>
+              </div>
+
+              <div id="antrean_dynamic_fields">
+                <!-- Field dinamis -->
+              </div>
+            </div>
+
+            <!-- TAB APLICARES -->
+            <div id="tab-aplicares" class="tab-content">
+              <div class="form-group action-selector">
+                <label>Aksi / Endpoint Aplicares</label>
+                <select id="aplicares_action" class="form-control" onchange="updateAplicaresForm()">
+                  <option value="ketersediaan_kamar">🛏️ Cek Ketersediaan Kamar</option>
+                  <option value="referensi_kamar">📚 Referensi Jenis Kamar</option>
+                </select>
+              </div>
+
+              <div id="aplicares_dynamic_fields">
+                <!-- Field dinamis -->
+              </div>
+            </div>
+
+            <!-- TAB PCARE -->
+            <div id="tab-pcare" class="tab-content">
+              <div class="form-group action-selector">
+                <label>Aksi / Endpoint PCare</label>
+                <select id="pcare_action" class="form-control" onchange="updatePCareForm()">
+                  <option value="peserta_nokartu">🔍 Cek Peserta PCare (No Kartu)</option>
+                  <option value="referensi_diagnosa">📚 Referensi Diagnosa</option>
+                  <option value="referensi_poli">📚 Referensi Poli</option>
+                  <option value="referensi_dokter">📚 Referensi Dokter</option>
+                </select>
+              </div>
+
+              <div id="pcare_dynamic_fields">
+                <!-- Field dinamis -->
+              </div>
+            </div>
+
+            <button type="button" id="btn-execute" class="btn btn-accent" style="margin-top: 14px;" onclick="executeTest()">
+              <span>🚀 Eksekusi & Uji Response</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sisi Kanan: Panel Response & Decrypted Data -->
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <h2>📊 Hasil Response & Data Terdekripsi</h2>
+            <span id="exec-status-badge" class="badge badge-muted">Menunggu Eksekusi</span>
+          </div>
+          <div class="card-body">
+            <div id="response-meta" class="status-bar" style="display: none;">
+              <div class="badge badge-info" id="badge-latency">⚡ 0 ms</div>
+              <div class="badge badge-success" id="badge-code">BPJS 200</div>
+              <div class="badge badge-muted" id="badge-time">--:--:--</div>
+            </div>
+
+            <div id="alert-box" style="display: none;"></div>
+
+            <div class="json-container">
+              <button class="copy-btn" onclick="copyResponseJSON()">📋 Copy JSON</button>
+              <pre id="json-output">// Hasil eksekusi API BPJS akan ditampilkan di sini dalam format JSON...</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentService = 'vclaim';
+
+    const PRESETS = {
+      'vclaim_dev': 'https://apijkn-dev.bpjs-kesehatan.go.id/vclaim-rest-dev',
+      'antrean_dev': 'https://apijkn-dev.bpjs-kesehatan.go.id/antreanrs_dev',
+      'aplicares_dev': 'https://apijkn-dev.bpjs-kesehatan.go.id/aplicaresws',
+      'pcare_dev': 'https://apijkn-dev.bpjs-kesehatan.go.id/pcare-rest-dev',
+      'vclaim_prod': 'https://apijkn.bpjs-kesehatan.go.id/vclaim-rest',
+      'antrean_prod': 'https://apijkn.bpjs-kesehatan.go.id/antreanrs',
+      'aplicares_prod': 'https://apijkn.bpjs-kesehatan.go.id/aplicaresws',
+      'pcare_prod': 'https://apijkn.bpjs-kesehatan.go.id/pcare-rest'
+    };
+
+    function setPreset(key) {
+      if (PRESETS[key]) {
+        document.getElementById('base_url').value = PRESETS[key];
+        if (key.startsWith('vclaim')) switchTab('vclaim');
+        else if (key.startsWith('antrean')) switchTab('antrean');
+        else if (key.startsWith('aplicares')) switchTab('aplicares');
+        else if (key.startsWith('pcare')) switchTab('pcare');
+      }
+    }
+
+    function switchTab(service) {
+      currentService = service;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+      const btnIndex = ['vclaim', 'antrean', 'aplicares', 'pcare'].indexOf(service);
+      if (btnIndex >= 0) {
+        document.querySelectorAll('.tab-btn')[btnIndex].classList.add('active');
+        document.getElementById('tab-' + service).classList.add('active');
+      }
+    }
+
+    function updateVClaimForm() {
+      const action = document.getElementById('vclaim_action').value;
+      const container = document.getElementById('vclaim_dynamic_fields');
+      const today = new Date().toISOString().split('T')[0];
+
+      let html = '';
+      if (action === 'peserta_nik') {
+        html = `
+          <div class="form-group">
+            <label>Nomor Induk Kependudukan (NIK)</label>
+            <input type="text" id="vc_nik" class="form-control" placeholder="3201010101010001" value="3201010101010001">
+          </div>
+          <div class="form-group">
+            <label>Tanggal Pelayanan / SEP</label>
+            <input type="date" id="vc_tgl" class="form-control" value="${today}">
+          </div>
+        `;
+      } else if (action === 'peserta_nokartu') {
+        html = `
+          <div class="form-group">
+            <label>Nomor Kartu BPJS</label>
+            <input type="text" id="vc_nokartu" class="form-control" placeholder="0001234567890" value="0001234567890">
+          </div>
+          <div class="form-group">
+            <label>Tanggal Pelayanan / SEP</label>
+            <input type="date" id="vc_tgl" class="form-control" value="${today}">
+          </div>
+        `;
+      } else if (action === 'referensi_diagnosa') {
+        html = `
+          <div class="form-group">
+            <label>Kode / Nama Diagnosa ICD-10</label>
+            <input type="text" id="vc_query" class="form-control" placeholder="A01 (Tifoid) / J45 (Asma)" value="A01">
+          </div>
+        `;
+      } else if (action === 'referensi_poli') {
+        html = `
+          <div class="form-group">
+            <label>Kode / Nama Poliklinik</label>
+            <input type="text" id="vc_query" class="form-control" placeholder="INT (Penyakit Dalam) / ANA (Anak)" value="INT">
+          </div>
+        `;
+      } else if (action === 'referensi_faskes') {
+        html = `
+          <div class="form-group">
+            <label>Nama Faskes / RS</label>
+            <input type="text" id="vc_nama" class="form-control" placeholder="Siloam / Hermina / RSUD" value="Siloam">
+          </div>
+          <div class="form-group">
+            <label>Jenis Faskes</label>
+            <select id="vc_jenis" class="form-control">
+              <option value="2">2 - Faskes Rujukan / Rumah Sakit</option>
+              <option value="1">1 - Faskes Tingkat 1 (Puskesmas/Klinik)</option>
+            </select>
+          </div>
+        `;
+      } else if (action === 'referensi_dokter') {
+        html = `
+          <div class="form-group">
+            <label>Nama Dokter DPJP</label>
+            <input type="text" id="vc_query" class="form-control" placeholder="Budi / Agus / dr." value="Budi">
+          </div>
+        `;
+      } else if (action === 'referensi_propinsi') {
+        html = `<p style="font-size:12px; color:var(--text-muted);">Menampilkan seluruh data referensi propinsi BPJS.</p>`;
+      } else if (action === 'sep_detail') {
+        html = `
+          <div class="form-group">
+            <label>Nomor SEP</label>
+            <input type="text" id="vc_nosep" class="form-control" placeholder="0123R0010123V000001" value="0123R0010123V000001">
+          </div>
+        `;
+      } else if (action === 'rujukan_norujukan') {
+        html = `
+          <div class="form-group">
+            <label>Nomor Rujukan</label>
+            <input type="text" id="vc_norujukan" class="form-control" placeholder="0123P0010123B000001" value="0123P0010123B000001">
+          </div>
+        `;
+      } else if (action === 'rujukan_nokartu') {
+        html = `
+          <div class="form-group">
+            <label>Nomor Kartu BPJS</label>
+            <input type="text" id="vc_nokartu" class="form-control" placeholder="0001234567890" value="0001234567890">
+          </div>
+        `;
+      } else if (action === 'monitoring_kunjungan' || action === 'monitoring_klaim') {
+        html = `
+          <div class="form-group">
+            <label>Tanggal SEP</label>
+            <input type="date" id="vc_tgl" class="form-control" value="${today}">
+          </div>
+          <div class="form-group">
+            <label>Jenis Pelayanan</label>
+            <select id="vc_jenis" class="form-control">
+              <option value="2">2 - Rawat Jalan</option>
+              <option value="1">1 - Rawat Inap</option>
+            </select>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function updateAntreanForm() {
+      const action = document.getElementById('antrean_action').value;
+      const container = document.getElementById('antrean_dynamic_fields');
+      const today = new Date().toISOString().split('T')[0];
+
+      let html = '';
+      if (action === 'status_antrean') {
+        html = `
+          <div class="form-group">
+            <label>Kode Poli</label>
+            <input type="text" id="ant_kodepoli" class="form-control" placeholder="INT / MAT / BED" value="INT">
+          </div>
+          <div class="form-group">
+            <label>Tanggal</label>
+            <input type="date" id="ant_tgl" class="form-control" value="${today}">
+          </div>
+        `;
+      } else if (action === 'jadwal_operasi') {
+        html = `
+          <div class="field-row">
+            <div class="form-group">
+              <label>Tanggal Awal</label>
+              <input type="date" id="ant_tgl_awal" class="form-control" value="${today}">
+            </div>
+            <div class="form-group">
+              <label>Tanggal Akhir</label>
+              <input type="date" id="ant_tgl_akhir" class="form-control" value="${today}">
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function updateAplicaresForm() {
+      const action = document.getElementById('aplicares_action').value;
+      const container = document.getElementById('aplicares_dynamic_fields');
+
+      let html = '';
+      if (action === 'ketersediaan_kamar') {
+        html = `
+          <div class="form-group">
+            <label>Kode PPK Rumah Sakit</label>
+            <input type="text" id="apl_kodeppk" class="form-control" placeholder="0123R001" value="0123R001">
+          </div>
+          <div class="field-row">
+            <div class="form-group">
+              <label>Start Index</label>
+              <input type="number" id="apl_start" class="form-control" value="1">
+            </div>
+            <div class="form-group">
+              <label>Limit Data</label>
+              <input type="number" id="apl_limit" class="form-control" value="10">
+            </div>
+          </div>
+        `;
+      } else {
+        html = `<p style="font-size:12px; color:var(--text-muted);">Menampilkan seluruh master referensi kamar Aplicares BPJS.</p>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function updatePCareForm() {
+      const action = document.getElementById('pcare_action').value;
+      const container = document.getElementById('pcare_dynamic_fields');
+
+      let html = '';
+      if (action === 'peserta_nokartu') {
+        html = `
+          <div class="form-group">
+            <label>Nomor Kartu BPJS</label>
+            <input type="text" id="pc_nokartu" class="form-control" placeholder="0001234567890" value="0001234567890">
+          </div>
+        `;
+      } else if (action === 'referensi_diagnosa') {
+        html = `
+          <div class="form-group">
+            <label>Kata Kunci Diagnosa</label>
+            <input type="text" id="pc_query" class="form-control" placeholder="A01 / Demam" value="A01">
+          </div>
+        `;
+      } else {
+        html = `<p style="font-size:12px; color:var(--text-muted);">Menampilkan referensi ${action.replace('referensi_', '')} PCare.</p>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function saveCredentials() {
+      const creds = {
+        cons_id: document.getElementById('cons_id').value,
+        secret_key: document.getElementById('secret_key').value,
+        user_key: document.getElementById('user_key').value,
+        base_url: document.getElementById('base_url').value
+      };
+      localStorage.setItem('bpjs_creds', JSON.stringify(creds));
+      alert('✅ Kredensial berhasil disimpan di browser!');
+    }
+
+    function loadCredentials() {
+      const saved = localStorage.getItem('bpjs_creds');
+      if (saved) {
+        try {
+          const creds = JSON.parse(saved);
+          if (creds.cons_id) document.getElementById('cons_id').value = creds.cons_id;
+          if (creds.secret_key) document.getElementById('secret_key').value = creds.secret_key;
+          if (creds.user_key) document.getElementById('user_key').value = creds.user_key;
+          if (creds.base_url) document.getElementById('base_url').value = creds.base_url;
+        } catch (e) {}
+      }
+    }
+
+    function clearCredentials() {
+      localStorage.removeItem('bpjs_creds');
+      document.getElementById('cons_id').value = '';
+      document.getElementById('secret_key').value = '';
+      document.getElementById('user_key').value = '';
+      alert('Kredensial di-reset.');
+    }
+
+    async function executeTest() {
+      const cons_id = document.getElementById('cons_id').value.trim();
+      const secret_key = document.getElementById('secret_key').value.trim();
+      const user_key = document.getElementById('user_key').value.trim();
+      const base_url = document.getElementById('base_url').value.trim();
+
+      if (!cons_id || !secret_key || !user_key || !base_url) {
+        showAlert('danger', '⚠️ Mohon lengkapi Consumer ID, Secret Key, User Key, dan Base URL terlebih dahulu.');
+        return;
+      }
+
+      let action = '';
+      let params = {};
+
+      if (currentService === 'vclaim') {
+        action = document.getElementById('vclaim_action').value;
+        if (action === 'peserta_nik') {
+          params.nik = document.getElementById('vc_nik')?.value;
+          params.tgl = document.getElementById('vc_tgl')?.value;
+        } else if (action === 'peserta_nokartu') {
+          params.nokartu = document.getElementById('vc_nokartu')?.value;
+          params.tgl = document.getElementById('vc_tgl')?.value;
+        } else if (action === 'referensi_diagnosa' || action === 'referensi_poli' || action === 'referensi_dokter') {
+          params.query = document.getElementById('vc_query')?.value;
+        } else if (action === 'referensi_faskes') {
+          params.nama = document.getElementById('vc_nama')?.value;
+          params.jenis = document.getElementById('vc_jenis')?.value;
+        } else if (action === 'sep_detail') {
+          params.nosep = document.getElementById('vc_nosep')?.value;
+        } else if (action === 'rujukan_norujukan') {
+          params.norujukan = document.getElementById('vc_norujukan')?.value;
+        } else if (action === 'rujukan_nokartu') {
+          params.nokartu = document.getElementById('vc_nokartu')?.value;
+        } else if (action === 'monitoring_kunjungan' || action === 'monitoring_klaim') {
+          params.tgl = document.getElementById('vc_tgl')?.value;
+          params.jenis = document.getElementById('vc_jenis')?.value;
+        }
+      } else if (currentService === 'antrean') {
+        action = document.getElementById('antrean_action').value;
+        if (action === 'status_antrean') {
+          params.kodepoli = document.getElementById('ant_kodepoli')?.value;
+          params.tgl = document.getElementById('ant_tgl')?.value;
+        } else if (action === 'jadwal_operasi') {
+          params.tgl_awal = document.getElementById('ant_tgl_awal')?.value;
+          params.tgl_akhir = document.getElementById('ant_tgl_akhir')?.value;
+        }
+      } else if (currentService === 'aplicares') {
+        action = document.getElementById('aplicares_action').value;
+        if (action === 'ketersediaan_kamar') {
+          params.kodeppk = document.getElementById('apl_kodeppk')?.value;
+          params.start = document.getElementById('apl_start')?.value;
+          params.limit = document.getElementById('apl_limit')?.value;
+        }
+      } else if (currentService === 'pcare') {
+        action = document.getElementById('pcare_action').value;
+        if (action === 'peserta_nokartu') {
+          params.nokartu = document.getElementById('pc_nokartu')?.value;
+        } else if (action === 'referensi_diagnosa') {
+          params.query = document.getElementById('pc_query')?.value;
+        }
+      }
+
+      const btn = document.getElementById('btn-execute');
+      const statusBadge = document.getElementById('exec-status-badge');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> <span>Mengirim Request ke BPJS...</span>';
+      statusBadge.className = 'badge badge-info';
+      statusBadge.textContent = 'Memproses...';
+      hideAlert();
+
+      try {
+        const res = await fetch('/api/test', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            consumer_id: cons_id,
+            secret_key: secret_key,
+            user_key: user_key,
+            base_url: base_url,
+            service: currentService,
+            action: action,
+            params: params
+          })
+        });
+
+        const data = await res.json();
+        renderResult(data);
+      } catch (err) {
+        showAlert('danger', 'Gagal menghubungi server playground: ' + err.message);
+        statusBadge.className = 'badge badge-danger';
+        statusBadge.textContent = 'Network Error';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>🚀 Eksekusi & Uji Response</span>';
+      }
+    }
+
+    function renderResult(data) {
+      const statusBadge = document.getElementById('exec-status-badge');
+      const statusBar = document.getElementById('response-meta');
+      const jsonOutput = document.getElementById('json-output');
+
+      statusBar.style.display = 'flex';
+      document.getElementById('badge-latency').textContent = `⚡ ${data.latency_ms} ms`;
+      document.getElementById('badge-time').textContent = data.timestamp || new Date().toLocaleTimeString();
+
+      const codeBadge = document.getElementById('badge-code');
+      codeBadge.textContent = `Code: ${data.bpjs_code || (data.success ? '200' : 'ERR')}`;
+      if (data.success) {
+        codeBadge.className = 'badge badge-success';
+        statusBadge.className = 'badge badge-success';
+        statusBadge.textContent = '✅ Sukses';
+        hideAlert();
+      } else {
+        codeBadge.className = 'badge badge-danger';
+        statusBadge.className = 'badge badge-danger';
+        statusBadge.textContent = '❌ Gagal';
+        showAlert('danger', `[BPJS Code: ${data.bpjs_code || 'N/A'}] ${data.raw_error || data.bpjs_message || 'Terjadi kesalahan'}`);
+      }
+
+      jsonOutput.textContent = JSON.stringify(data, null, 2);
+    }
+
+    function showAlert(type, msg) {
+      const box = document.getElementById('alert-box');
+      box.className = `alert alert-${type}`;
+      box.textContent = msg;
+      box.style.display = 'block';
+    }
+
+    function hideAlert() {
+      document.getElementById('alert-box').style.display = 'none';
+    }
+
+    function copyResponseJSON() {
+      const text = document.getElementById('json-output').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('📋 JSON disalin ke clipboard!');
+      });
+    }
+
+    // Initialize forms on load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadCredentials();
+      updateVClaimForm();
+      updateAntreanForm();
+      updateAplicaresForm();
+      updatePCareForm();
+    });
+  </script>
+</body>
+</html>
